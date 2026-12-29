@@ -4,7 +4,7 @@
 // "_clean" leaves out the shadow on the floor.
 const fs = require("fs"), http = require("http"), path = require("path"), root = path.join(__dirname, "../..");
 const { chromium } = require(process.env.PLAYWRIGHT || root + "/corsa-cloud/web/node_modules/playwright"), sharp = require(process.env.SHARP || root + "/rookery-africa/node_modules/sharp");
-const SETS = { "squirrel.js": { hug: 1100, peek: 1100, paws: 1100, dive: 760, acorn: 260 }, "things.js": { bowl: 640, flat: 640, passport: 640, chair: 760, bowl_clean: 640, flat_clean: 640, passport_clean: 640, chair_clean: 640 } };
+const SETS = { "squirrel.js": { hug: 1100, peek: 1100, paws: 1100, hole: 1100, acorn: 260 }, "things.js": { bowl: 640, flat: 640, passport: 640, chair: 760, bowl_clean: 640, flat_clean: 640, passport_clean: 640, chair_clean: 640 } };
 const page = (js) => `<link rel="icon" href="data:,"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><script type="module" src="/${js}"></script>`;
 const server = http.createServer((q, a) => { const f = path.join(__dirname, path.normalize(q.url)); if (q.url.startsWith("/page/")) return a.writeHead(200, { "content-type": "text/html" }).end(page(q.url.slice(6))); if (!f.startsWith(__dirname) || !fs.existsSync(f)) return a.writeHead(404).end(); a.writeHead(200, { "content-type": "text/javascript" }).end(fs.readFileSync(f)); }).listen(4632, "127.0.0.1");
 (async () => {

@@ -65,7 +65,7 @@ $("#save").addEventListener("submit", (e) => {
   SAVES.push({ id: `mine${SAVES.length}`, kind: "Note", title, text: "You saved this here.", day });
   const nut = new Image(260, 260), n = $("#nuts").childElementCount;
   nut.src = "/3d/acorn.webp"; nut.alt = "";
-  nut.style.cssText = `left:${[14, 74, 34, 86, 54, 4][n % 6]}%;rotate:${(n * 67) % 360}deg`;
+  nut.style.cssText = `left:${[24, 66, 44, 80, 12, 55][n % 6]}%;bottom:${[13, 11, 6, 19, 20, 14][n % 6]}%;rotate:${(n * 67) % 360}deg`;
   if (n < 6) $("#nuts").append(nut);
   const again = document.createElement("button");
   again.type = "button"; again.className = "link"; again.textContent = "Now find it";
