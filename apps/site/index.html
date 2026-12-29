@@ -12,10 +12,10 @@
     <!--top-->
     <main id="main">
       <section class="hero">
-        <button type="button" class="pic flat" data-ask="flat in Madina" data-save="flat2" aria-label="Find the flat"><img src="/3d/flat.webp" width="640" height="640" alt="" /></button>
-        <button type="button" class="pic pass" data-ask="visa form" data-save="visa" aria-label="Find the visa form"><img src="/3d/passport.webp" width="640" height="640" alt="" /></button>
-        <button type="button" class="pic chair" data-ask="yellow chair" data-save="chair" aria-label="Find the yellow chair"><img src="/3d/chair.webp" width="760" height="760" alt="" /></button>
-        <button type="button" class="pic bowl" data-ask="jollof" data-save="jollof" aria-label="Find the jollof"><img src="/3d/bowl.webp" width="640" height="640" alt="" /></button>
+        <button type="button" class="pic flat" data-ask="flat in Madina" data-save="flat2" aria-label="Find the flat"><img src="/3d/flat.webp" width="640" height="640" alt="" fetchpriority="low" /></button>
+        <button type="button" class="pic pass" data-ask="visa form" data-save="visa" aria-label="Find the visa form"><img src="/3d/passport.webp" width="640" height="640" alt="" fetchpriority="low" /></button>
+        <button type="button" class="pic chair" data-ask="yellow chair" data-save="chair" aria-label="Find the yellow chair"><img src="/3d/chair.webp" width="760" height="760" alt="" fetchpriority="low" /></button>
+        <button type="button" class="pic bowl" data-ask="jollof" data-save="jollof" aria-label="Find the jollof"><img src="/3d/bowl.webp" width="640" height="640" alt="" fetchpriority="low" /></button>
         <div class="mid">
           <h1>You saved it.<br />Now find it.</h1>
           <form class="q" id="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.500 20.500-4.500-4.500" /></svg><label class="hush" for="ask">What are you looking for?</label><textarea id="ask" rows="1" maxlength="120" enterkeyhint="search" autocomplete="off" spellcheck="false">that rice recipe from when I was looking for a flat</textarea></form>
@@ -62,10 +62,18 @@
         <details name="q"><summary>What if I never saved anything about flats?</summary><p>Then helmme can’t tell when that was, so it does an ordinary search for the recipe. It won’t invent a reason.</p></details>
         <details name="q"><summary>Does it need AI to do this?</summary><p>No. Finding the time only uses your own saves and their dates. Written answers do use AI, and only when you ask for one. <a href="/how">See each step</a></p></details>
         <details name="q"><summary>Do I have to sort anything?</summary><p>No. There’s nothing to name, tag or put in a folder.</p></details>
-        <details name="q"><summary>Can I use it now?</summary><p>Not yet. We’re still building the app. <a href="TELL">Ask us to tell you</a> and you’ll get one email when it opens.</p></details>
+        <details name="q"><summary>Can I use it now?</summary><p>Not yet. We’re still building the app. <a href="TELL">Ask us to tell you</a> and you’ll get one WhatsApp message when it opens.</p></details>
       </div></section>
 
-      <section class="panel end"><div><h2>He found it.</h2><p class="lede">It took him all winter. You only have to ask.</p><a class="btn big" href="TELL">Tell me when it opens</a></div><img src="/3d/hug.webp" width="1100" height="1100" alt="A furry orange squirrel hugging an acorn." loading="lazy" /></section>
+      <section class="panel end" id="tell"><div><h2>He found it.</h2><p class="lede">It took him all winter. You only have to ask.</p>
+          <form class="tell" id="want" novalidate>
+            <div><label for="name">Your name</label><input id="name" name="name" maxlength="60" autocomplete="given-name" placeholder="A nickname is fine" enterkeyhint="next" aria-describedby="want-note" /></div>
+            <div><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="024 123 4567" enterkeyhint="send" aria-describedby="want-note" /></div>
+            <button class="btn big">Tell me when it opens</button>
+            <p class="note" id="want-note" role="alert"></p>
+            <p class="fine">We’ll send one message when it opens. <a href="/privacy">Privacy</a></p>
+          </form>
+          <div id="told" hidden><h3 tabindex="-1">You’re on the list.</h3><p>We’ll message you on WhatsApp when helmme opens.</p></div></div><img src="/3d/hug.webp" width="1100" height="1100" alt="A furry orange squirrel hugging an acorn." loading="lazy" /></section>
     </main>
     <!--foot-->
     <script type="module" src="/src/main.ts"></script>

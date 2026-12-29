@@ -3,7 +3,7 @@ import { defineConfig, type Plugin } from "vite";
 
 const PAGES = ["index", "how", "privacy", "404"];
 const SITE = "https://helmme.corsacloud.com";
-const TELL = "mailto:support@corsacloud.com?subject=Tell%20me%20when%20helmme%20opens";
+const TELL = "/#tell";   // the form at the end of the first page
 const mark = readFileSync(new URL("./public/icon.svg", import.meta.url), "utf8").trim().replace("<svg ", '<svg aria-hidden="true" ');
 const logo = `<a class="logo" href="/" aria-label="helmme, home">${mark}<span aria-hidden="true">helmme</span></a>`;
 

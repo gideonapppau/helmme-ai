@@ -9,7 +9,7 @@ const date = (day: string) => `${Number(day.slice(8))} ${MONTHS[Number(day.slice
 function card(s: Kept, why = ""): HTMLElement {
   const el = document.createElement("div"), body = document.createElement("div"), b = document.createElement("b"), p = document.createElement("p");
   el.className = `save ${s.picture ?? s.kind.toLowerCase()}`;
-  if (s.picture) { const img = new Image(640, 640); img.src = `/3d/${s.picture}.webp`; img.alt = ""; const box = document.createElement("i"); box.append(img); el.append(box); }
+  if (s.picture) { const img = new Image(640, 640); img.loading = "lazy"; img.src = `/3d/${s.picture}.webp`; img.alt = ""; const box = document.createElement("i"); box.append(img); el.append(box); }
   else { const box = document.createElement("i"); box.textContent = s.kind; el.append(box); }
   b.textContent = s.title;
   p.textContent = why || `Saved on ${date(s.day)}`;
@@ -40,7 +40,7 @@ function line(how: string) {
   const near = new Map(found.map((f) => [f.id, f.score])), best = found.filter((f) => LINE.includes(f.id))[0]?.id;
   $("#line").replaceChildren(...LINE.map((id) => {
     const s = kept(id)!, li = document.createElement("li"), img = new Image(640, 640), b = document.createElement("b"), span = document.createElement("span");
-    img.src = `/3d/${s.picture}_clean.webp`; img.alt = ""; img.loading = "lazy";
+    img.loading = "lazy"; img.src = `/3d/${s.picture}_clean.webp`; img.alt = "";   // "lazy" has to come before the address
     b.textContent = s.title; span.textContent = date(s.day);
     li.className = marks.includes(id) ? "mark" : id === best ? "best" : (near.get(id) ?? 0) > 0.6 ? "" : "far";
     li.append(img, b, span);
@@ -103,3 +103,21 @@ $("#guesses").append(card(kept("jollof")!), ...["Rice", "Cooking", "Firefighting
   b.addEventListener("click", () => { const next = (b.nextElementSibling ?? b.previousElementSibling) as HTMLElement; b.remove(); if (next.matches("button")) next.focus(); });
   return b;
 }));
+
+/* The waiting list. The web server passes /api/want on to where it's kept (deploy/Caddyfile). */
+const want = $<HTMLFormElement>("#want"), wrong = $("#want-note"), who = $<HTMLInputElement>("#name"), phone = $<HTMLInputElement>("#phone");
+want.addEventListener("input", () => { wrong.textContent = ""; [who, phone].forEach((i) => i.removeAttribute("aria-invalid")); });
+want.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const stop = (text: string, at?: HTMLInputElement) => { wrong.textContent = text; at?.setAttribute("aria-invalid", "true"); at?.focus(); };
+  const name = who.value.trim(), number = phone.value.trim(), button = want.querySelector("button")!;
+  if (!name) return stop("Please write your name. A nickname is fine.", who);
+  if (number.replace(/\D/g, "").length < 9) return stop("That number looks too short. Try it like 024 123 4567.", phone);
+  button.disabled = true;
+  try {
+    const r = await fetch("/api/want", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ app: "helmme", name, phone: number }), signal: AbortSignal.timeout(15_000) });
+    if (r.ok) { want.hidden = true; $("#told").hidden = false; return $("#told h3").focus(); }
+    stop(((await r.json()) as { wrong?: string }).wrong ?? "That didn’t send. Please try again.", r.status === 400 ? phone : undefined);
+  } catch { stop("That didn’t send. Check your internet and try again."); }
+  finally { button.disabled = false; }
+});
