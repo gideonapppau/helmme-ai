@@ -26,6 +26,11 @@ const lip=mat("#7a2a16",.5,.2);limb(g,[[-.3,-.42,1.02],[-.15,-.5,1.07],[0,-.4,1.
 for(const s of[-1,1])put(g,new T.BoxGeometry(.13,.2,.06),WHITE(),s*.072,-.57,1.01);return g}
 function paw(g,x,y,z,s=.3,m=DEEP()){put(g,ball(s),m,x,y,z,[1,.85,.9]);for(const k of[-1,0,1])put(g,ball(s*.4,30),m,x+k*s*.5,y-s*.35,z+s*.6)}
 const noise=(x,z)=>Math.sin(x*3.1+z*1.7)*.5+Math.sin(x*1.3-z*4.3+1)*.35+Math.sin(x*7.3+z*6.1)*.16+Math.sin(x*13.7-z*11.9)*.09;
+/** Flat earth that runs the whole width of the panel, in front of and beside the heap. */
+function ground(g){const m=mat("#5f3418",.95,0);m.sheen=0;m.vertexColors=true;const q=new T.PlaneGeometry(46,14,900,200);q.rotateX(-Math.PI/2);const p=q.attributes.position,col=[];
+for(let i=0;i<p.count;i++){const x=p.getX(i)-11,t=(p.getZ(i)+7)/14,z=-1+.45*Math.sin(x*.55)+.25*Math.sin(x*1.4+1)+t*13,n=noise(x*.45,z*.6),e=Math.min(1,t*9);p.setXYZ(i,x,-2.02-(1-e)*.5+n*.12,z);const k=.9+n*.1;col.push(k,k,k)}
+q.setAttribute("color",new T.Float32BufferAttribute(col,3));q.computeVertexNormals();put(g,q,m);
+let sd=11;const R=()=>(sd=sd*16807%2147483647)/2147483647,lm=mat("#643a1d",.95,0);lm.sheen=0;for(let i=0;i<70;i++){const x=-31+R()*38,z=.2+R()*5,s=.05+R()*R()*.24;if(Math.hypot(x,z)<6.4)continue;const o=new T.IcosahedronGeometry(1,2),v=o.attributes.position;for(let k=0;k<v.count;k++){const e=1+.16*noise(v.getX(k)*2+i,v.getZ(k)*2+v.getY(k)*3);v.setXYZ(k,v.getX(k)*e,v.getY(k)*e,v.getZ(k)*e)}o.computeVertexNormals();put(g,o,lm,x,-1.95+s*.4,z,[s*1.2,s*.85,s],[R(),R()*3,R()])}}
 /** A heap of earth with a real hole in it, and loose lumps around it. */
 function dirt(g){const m=mat("#5f3418",.95,0);m.sheen=0;m.vertexColors=true;const pr=[[2.0,-3.4],[2.4,-1.6],[2.55,-.4],[2.72,.02],[3.0,.16],[3.45,.0],[4.0,-.55],[4.8,-1.25],[5.6,-1.75],[6.3,-1.95]],c=new T.SplineCurve(pr.map(p=>new T.Vector2(...p))),q=new T.LatheGeometry(c.getPoints(150),260),p=q.attributes.position,col=[];
 for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z),n=noise(x,z),w=r>2.5?1:0;p.setXYZ(i,x*(1+.012*n),y+w*n*.13,z*(1+.012*n));const k=y<-.1&&r<2.75?Math.max(.05,.7+(y+.1)*.9):.93+n*.1;col.push(k,k,k)}
@@ -43,12 +48,12 @@ const P={
  peek:{size:[1800,1100],cam:7,shift:[-.75,0],draw(g){const f=FUR(),d=DEEP();limb(g,[[1.9,-4,-1.4],[3.3,-2.4,-1.5],[3.9,-.4,-1.6],[3,1.1,-1.6],[2.3,1.75,-1.5]],[.9,1.1,1.15,1,.6],TAIL());put(g,ball(1),f,0,-3.1,-.6,[1.7,1.8,1.2]);
   const h=head("look",[0,-.6]);h.position.set(0,-.35,0);h.scale.setScalar(1.75);h.rotation.set(.22,-.08,.06);g.add(h);for(const s of[-1,1])paw(g,s*2.35,-2.35,1.5,.46,d)}},
  paws:{size:[1800,1100],cam:7,shift:[-.75,0],draw(g){for(const s of[-1,1])paw(g,s*2.35,-2.35,1.5,.46,DEEP())}},
- hole:{size:[1600,1400],cam:11.6,high:15,shift:[0,-.75],draw(g){const f=FUR(),d=DEEP();dirt(g);
-  limb(g,[[1.0,-1.6,-1.3],[2.1,.3,-1.5],[2.7,2.2,-1.6],[2.2,3.9,-1.6],[1.35,4.2,-1.5]],[.7,.95,1.05,.95,.6],TAIL());
-  put(g,ball(1),f,0,-1.1,-.5,[1.5,1.9,1.2]);put(g,ball(1),CREAM(),0,-.75,.02,[1.0,1.35,.85]);
-  const h=head("worried",[-.6,.5]);h.position.set(-.05,1.75,.1);h.scale.setScalar(1.5);h.rotation.set(-.2,-.14,.1);g.add(h);
-  for(const k of[-1,1]){limb(g,[[k*1.1,-.2,.2],[k*1.7,.5,1.2],[k*1.66,.42,2.3]],[.42,.38,.33],f);paw(g,k*1.66,.36,2.55,.42,d)}
-  acorn(g,-3.15,.86,-.75,.74,[.35,0,1.05])}},
+ hole:{size:[3500,1200],cam:12,left:11.5,high:15,shift:[0,-1.55],draw(g){const f=FUR(),d=DEEP();dirt(g);ground(g);
+  // Head first: he has gone in up to his waist, with both feet and the tail still in the air.
+  const he=new T.Group();he.position.set(-.1,1.75,-.1);he.scale.setScalar(1.24);g.add(he);
+  limb(he,[[-.2,.3,-.8],[-1.5,1.3,-1],[-2.2,2.4,-1],[-1.5,3.1,-1],[-.95,2.5,-.9]],[.5,.95,1.05,.9,.55],TAIL());put(he,ball(1),f,.3,-1.8,0,[1.6,2.4,1.35]);
+  for(const [s,a]of[[-1,.12],[1,-.35]]){limb(he,[[.3+s*.75,-.2,.4],[.3+s*1.0,.9,.7],[.3+s*(1.15-a),1.75,.6]],[.72,.5,.34],f);put(he,ball(1),d,.3+s*(1.2-a),2.05,.75,[.42,.78,.36],[.3,0,-s*.25])}
+  acorn(g,-3.75,.5,.2,.74,[.35,0,1.05])}},
  acorn:{size:[600,600],cam:3.3,draw(g){acorn(g,0,.02,0,1,[.2,0,-.3])}},
 };
 function grow(scene){scene.updateMatrixWorld(true);const list=[];scene.traverse(o=>{if(o.isMesh&&o.material.userData.fur)list.push(o)});
@@ -63,5 +68,5 @@ for(let i=0;i<N;i++){hasFlow?sm.sample(pt,n,fl):sm.sample(pt,n);pt.applyMatrix4(
 q.setFromUnitVectors(up,dir);const l=len*(.6+rnd()*.7),t=len>.3?.034:.02;M.compose(pt,q,new T.Vector3(t,l,t));I.setMatrixAt(k,M);C.copy(base).offsetHSL((rnd()-.5)*.02,0,(rnd()-.5)*.09);I.setColorAt(k++,C)}
 I.count=k;I.receiveShadow=true;I.frustumCulled=false;scene.add(I)}}
 const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.shadowMap.enabled=true;r.shadowMap.type=T.VSMShadowMap;const room=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.05).texture;
-window.draw=n=>{const p=P[n],[w,h]=p.size,sc=new T.Scene();sc.environment=room;sc.environmentIntensity=.7;const sun=new T.DirectionalLight("#fff3e2",2.5);sun.position.set(-4,8,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=8;sun.shadow.blurSamples=20;sun.shadow.bias=-.0006;Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,far:40});sc.add(sun);const b=new T.DirectionalLight("#ffd0a8",1.6);b.position.set(6,4,-6);sc.add(b);const g=new T.Group();sc.add(g);p.draw(g);if(p.shift)g.position.set(...p.shift,0);grow(sc);
-const c=new T.OrthographicCamera(-p.cam/2*w/h,p.cam/2*w/h,p.cam/2,-p.cam/2,.1,80);c.position.set(0,p.high??1.5,30);c.lookAt(0,0,0);r.setPixelRatio(1);r.setSize(w,h,false);r.render(sc,c);return r.domElement.toDataURL("image/png")};window.ready=true;
+window.draw=n=>{const p=P[n],[w,h]=p.size,sc=new T.Scene();sc.environment=room;sc.environmentIntensity=.7;const sun=new T.DirectionalLight("#fff3e2",2.5);sun.position.set(-4,8,10);sun.castShadow=true;sun.shadow.mapSize.set(p.left?8192:2048,p.left?4096:2048);sun.shadow.radius=8;sun.shadow.blurSamples=20;sun.shadow.bias=-.0006;Object.assign(sun.shadow.camera,{left:p.left?-30:-8,right:p.left?12:8,top:p.left?14:8,bottom:p.left?-16:-8,far:60});sc.add(sun);const b=new T.DirectionalLight("#ffd0a8",1.6);b.position.set(6,4,-6);sc.add(b);const g=new T.Group();sc.add(g);p.draw(g);if(p.shift)g.position.set(...p.shift,0);grow(sc);
+const c=new T.OrthographicCamera(-p.cam/2*w/h-(p.left??0),p.cam/2*w/h-(p.left??0),p.cam/2,-p.cam/2,.1,80);c.position.set(0,p.high??1.5,30);c.lookAt(0,0,0);r.setPixelRatio(1);r.setSize(w,h,false);r.render(sc,c);return r.domElement.toDataURL("image/png")};window.ready=true;
