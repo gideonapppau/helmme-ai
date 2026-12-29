@@ -109,9 +109,9 @@ func canonicalFields(sourceType, rawRef string) (any, any) {
 	return nil, nil
 }
 
-// tenantID derives ownership server-side (§55). Phase-0: single local user.
-// NEVER trust client-supplied user_id, no such field is read.
-func tenantID(_ *http.Request) string { return "local" }
+// Ownership lives in auth.go now: tenantID reads the request's filed owner,
+// defaulting to the local vault. NEVER trust client-supplied user_id,
+// no such field is read.
 
 func secureHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -192,6 +192,7 @@ func main() {
 	registerReviewRoutes(mux, pool)
 	registerSourceRoutes(mux, pool)
 	registerXOAuthRoutes(mux, pool)
+	registerArchiveRoutes(mux, pool)
 	registerDecisionRoutes(mux, pool)
 	registerProjectRoutes(mux, pool)
 	registerSettingsRoutes(mux, pool)
@@ -320,7 +321,7 @@ func main() {
 		port = "8080"
 	}
 	log.Println("api on :" + port)
-	log.Fatal(http.ListenAndServe(":"+port, cors(secureHeaders(mux))))
+	log.Fatal(http.ListenAndServe(":"+port, cors(secureHeaders(withUser(mux, pool)))))
 }
 
 func canonicalizeURL(u string) string {
