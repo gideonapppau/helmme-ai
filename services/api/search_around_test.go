@@ -66,6 +66,13 @@ func TestAroundSearchInPostgres(t *testing.T) {
 	if h := first("what was I saving when I was looking for a flat"); h.Title == "Party rice for fifty people" || h.Why == "" {
 		t.Errorf("got %q", h.Title)
 	}
+	// A kind with no words lists that kind, newest first, and only this person's.
+	if h := first("source:text"); h.Title != "Party rice for fifty people" {
+		t.Errorf("got %q", h.Title)
+	}
+	if hits, _, _, err := runSearch(ctx, pool, user, "source:image", 10, opts); err != nil || len(hits) != 0 {
+		t.Errorf("photos: %d, err %v", len(hits), err)
+	}
 	// Nothing about a wedding was saved, so the ordinary search answers instead.
 	if h := first("rice recipe from when I was planning the wedding"); h.Why != "" {
 		t.Errorf("made up a reason: %q", h.Why)

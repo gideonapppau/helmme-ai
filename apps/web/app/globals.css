@@ -1,4 +1,5 @@
 @import "tailwindcss" source("../");
+@import "./helmme.css";
 
 /* dark: class strategy — the archive at night, toggled from the rail */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -149,32 +150,11 @@
     --tile-fallback-ink: #a39a8f;
   }
 
-  /* paper grain — barely there, felt more than seen */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    pointer-events: none;
-    opacity: 0.032;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .dark body::after {
-    opacity: 0.055;
-    mix-blend-mode: soft-light;
-  }
-
   ::selection {
     background: var(--color-accent);
     color: #ffffff;
   }
 
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
 
   /* Search excerpts: ts_headline marks matches with <b>. */
   .excerpt b {

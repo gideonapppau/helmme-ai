@@ -16,9 +16,12 @@ button says so instead of failing quietly.
 
 ## What it sends
 
-`POST http://localhost:8081/v1/items` with the page URL, title, any
+`POST http://localhost:3001/api/v1/items` with the page URL, title, any
 selected text, and `captured_from: "extension"`. Same validation,
 canonicalization, and provenance as every other capture channel.
 
-Point it at production later by changing the one `API` line in
-`popup.js`.
+It goes through the web app, so a save lands in the account that is
+signed in there. Not signed in means the saves on this computer.
+
+To point it at another copy, change `HELMME` in `lib.js` and
+`host_permissions` in `manifest.json`.

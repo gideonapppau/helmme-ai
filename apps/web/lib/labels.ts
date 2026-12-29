@@ -2,7 +2,7 @@
 // A raw URL is never a title. Show the domain, or a plain fallback.
 export function displayTitle(h: { title: string | null; domain: string | null }) {
   const t = (h.title || "").trim();
-  if (t && !/^https?:\/\//i.test(t)) return t;
+  if (t && !/^https?:\/\//i.test(t)) return t.replace(/(.)\.(png|jpe?g|gif|webp|pdf|docx|txt|md|markdown)$/i, "$1");
   return h.domain || "Saved link";
 }
 

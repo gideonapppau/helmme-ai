@@ -180,6 +180,7 @@ func main() {
 	registerRelatedRoutes(mux, pool)
 	registerSynthRoutes(mux, pool)
 	registerDeleteRoutes(mux, pool, uploadDir)
+	registerAccountRoutes(mux, pool, uploadDir)
 	registerGraphRoutes(mux, pool)
 	registerFileRoutes(mux, pool, uploadDir)
 	registerItemRoutes(mux, pool)

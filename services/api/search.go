@@ -189,6 +189,24 @@ func scopeIDs(ctx context.Context, pool *pgxpool.Pool, user string, scope search
 	return ids
 }
 
+// listScoped answers a question that only names a kind, a topic or a kept search.
+func listScoped(ctx context.Context, pool *pgxpool.Pool, user string, limit int, ids []string) ([]Hit, error) {
+	rows, err := pool.Query(ctx, `
+	  SELECT i.id, COALESCE(i.title,''), i.source_type, COALESCE(i.domain,''), i.captured_at,
+	         i.raw_ref, LEFT(COALESCE(c.extracted_text,''),220),
+	         COALESCE((SELECT json_agg(t.name ORDER BY it.confidence DESC)
+	           FROM item_topics it JOIN topics t ON t.id = it.topic_id
+	           WHERE it.item_id = i.id AND NOT t.hidden), '[]') AS topics,
+	         0::real AS rank
+	  FROM items i LEFT JOIN item_contents c ON c.item_id=i.id
+	  WHERE i.user_id=$1 AND i.status='active' AND i.sync_state<>'deleted' AND i.id = ANY($3::uuid[])
+	  ORDER BY i.captured_at DESC LIMIT $2`, user, limit, ids)
+	if err != nil {
+		return nil, err
+	}
+	return scanHits(rows)
+}
+
 func queryFTS(ctx context.Context, pool *pgxpool.Pool, user, qtext string, limit int, headlineOpts, qexpr string, ids []string) ([]Hit, error) {
 	rows, err := pool.Query(ctx, `
 	  SELECT i.id, COALESCE(i.title,''), i.source_type, COALESCE(i.domain,''), i.captured_at,
@@ -378,6 +396,11 @@ func runSearch(ctx context.Context, pool *pgxpool.Pool, user, rawQuery string, l
 		  ORDER BY created_at DESC LIMIT 1`, user, scope.View).Scan(&viewText)
 	}
 	ids := scopeIDs(ctx, pool, user, scope, viewText)
+	if query == "" && scope.active() {
+		// "source:image" with no words means "show me my photos", newest first.
+		hits, err := listScoped(ctx, pool, user, limit, ids)
+		return hits, false, scope, err
+	}
 	strict := "plainto_tsquery('english',$1)"
 	hits, err := queryFTS(ctx, pool, user, query, limit, headlineOpts, strict, ids)
 	if err != nil {

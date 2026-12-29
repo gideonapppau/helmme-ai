@@ -2,13 +2,15 @@
   "manifest_version": 3,
   "name": "helmme",
   "version": "0.1.0",
-  "description": "Save anything. Organize nothing. Find everything.",
+  "description": "Save the page you're on, and find it later.",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Save to helmme"
+    "default_title": "Save to helmme",
+    "default_icon": { "128": "icon-128.png" }
   },
+  "icons": { "128": "icon-128.png" },
   "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
-  "host_permissions": ["http://localhost:8081/*"],
+  "host_permissions": ["http://localhost:3001/*"],
   "background": {
     "service_worker": "background.js"
   },

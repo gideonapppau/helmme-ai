@@ -1,6 +1,4 @@
 // Popup glue: tab info + selected text in, one POST out. No decisions asked.
-const API = "http://localhost:8081";
-
 const titleEl = document.getElementById("title");
 const domainEl = document.getElementById("domain");
 const selEl = document.getElementById("sel");
@@ -53,17 +51,19 @@ async function init() {
 
 saveBtn.addEventListener("click", async () => {
   saveBtn.disabled = true;
-  say("Saving...");
+  say("Saving");
   try {
-    const r = await fetch(`${API}/v1/items`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(buildItem(tab, selection, noteEl ? noteEl.value : "")),
-    });
-    if (!r.ok) throw new Error(await r.text());
+    await sendItem(buildItem(tab, selection, noteEl ? noteEl.value : ""));
     say("Saved.", "ok");
-  } catch {
-    say("Could not save. Is the app running?", "err");
+  } catch (e) {
+    if (e.message === "signin") {
+      const a = document.createElement("a");
+      a.href = `${HELMME}/sign-in`;
+      a.target = "_blank";
+      a.textContent = "Sign in to helmme";
+      msgEl.className = "msg err";
+      msgEl.replaceChildren(a, " first, then save again.");
+    } else say("That didn\u2019t save. Is helmme running?", "err");
     saveBtn.disabled = false;
   }
 });

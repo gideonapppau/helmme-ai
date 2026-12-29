@@ -31,6 +31,7 @@ services:
       EMBED_BASE_URL: ${EMBED_BASE_URL:-}
       EMBED_MODEL: ${EMBED_MODEL:-text-embedding-3-small}
       WEB_ORIGINS: ${WEB_ORIGINS:-}
+      ACCOUNTS_REQUIRED: ${ACCOUNTS_REQUIRED:-}
     ports:
       - "8081:8080"
     volumes:
