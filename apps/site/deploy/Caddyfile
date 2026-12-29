@@ -1,0 +1,23 @@
+# Serves the helmme website inside its own container. The server's main Caddy does https in front of it.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+:3000 {
+	root * /srv/live
+	header {
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cache-Control "no-cache"
+	}
+	@forever path /assets/* /fonts/* /3d/*
+	header @forever Cache-Control "public, max-age=31536000, immutable"
+	try_files {path} {path}.html {path}/index.html
+	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

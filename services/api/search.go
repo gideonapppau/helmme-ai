@@ -14,6 +14,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"helmme-ai/api/around"
 )
 
 // Hit is one search result. Excerpt carries <b> match markers.
@@ -27,6 +29,8 @@ type Hit struct {
 	Excerpt    string    `json:"excerpt"`
 	Topics     []string  `json:"topics"`
 	Rank       float64   `json:"rank"`
+	Why        string    `json:"why,omitempty"`    // "You saved it two days after …"
+	WhyID      string    `json:"why_id,omitempty"` // the save that Why points to
 }
 
 // searchScope narrows a search. Parsed from the query itself:
@@ -359,6 +363,13 @@ func recentDomains(ctx context.Context, pool *pgxpool.Pool, user string) map[str
 // without a key: keywords stand alone.
 func runSearch(ctx context.Context, pool *pgxpool.Pool, user, rawQuery string, limit int, headlineOpts string) ([]Hit, bool, searchScope, error) {
 	cleanText, scope := parseScope(rawQuery)
+	if ask, ok := around.Parse(cleanText); ok {
+		if hits, found, err := aroundSearch(ctx, pool, user, ask, scope, limit, headlineOpts); err != nil {
+			log.Printf("around search failed err=%T", err) // the ordinary search still answers
+		} else if found {
+			return hits, false, scope, nil
+		}
+	}
 	query := searchNorm(strings.TrimSpace(cleanText))
 	viewText := ""
 	if scope.View != "" {

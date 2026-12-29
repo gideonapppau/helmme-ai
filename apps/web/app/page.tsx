@@ -46,6 +46,7 @@ type Hit = {
   excerpt: string;
   topics: string[];
   rank: number;
+  why?: string; // "You saved it two days after …"
 };
 
 type Health = "unknown" | "up" | "down";
@@ -1757,7 +1758,7 @@ function scopeChips(scope: { types: string[] | null; topic: string; view: string
                         ? <><AnimatedCounter value={visible.length} /> of <AnimatedCounter value={hits.length} /> things</>
                         : relaxed
                           ? "closest matches"
-                          : <AnimatedCounter value={hits.length} suffix={` ${hits.length === 1 ? "thing" : "things"}`} />}
+                          : <AnimatedCounter value={hits.length} suffix={`\u00a0${hits.length === 1 ? "thing" : "things"}`} />}
               </span>
             </div>
 
@@ -1904,6 +1905,7 @@ function scopeChips(scope: { types: string[] | null; topic: string; view: string
                                   </a>
                                 )}
                               </p>
+                              {h.why && <p className="m-0 mt-1.5 text-[13px] font-semibold leading-snug text-accent-deep">{h.why}</p>}
                               {h.excerpt && (
                                 <p
                                   className="excerpt m-0 mt-1.5 text-[12.5px] leading-relaxed text-muted"

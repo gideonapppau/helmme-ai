@@ -1,0 +1,1 @@
+{"name":"helmme-art","private":true,"type":"module","description":"Renders the squirrel and the saved things in 3D. Not part of the site.","devDependencies":{"three":"^0.170.0"}}

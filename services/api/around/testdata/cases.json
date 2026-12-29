@@ -1,0 +1,29 @@
+{
+  "ask": [
+    { "q": "that rice recipe from when I was looking for a flat", "want": "rice recipe", "landmark": "flat", "how": "around" },
+    { "q": "What was I saving when I was planning the wedding?", "want": "", "landmark": "wedding", "how": "around" },
+    { "q": "the chair I saved after we moved to Madina", "want": "chair", "landmark": "moved madina", "how": "after" },
+    { "q": "visa form before my trip to Nairobi", "want": "visa form", "landmark": "trip nairobi", "how": "before" },
+    { "q": "that podcast I saved the same week as the car insurance", "want": "podcast", "landmark": "car insurance", "how": "around" },
+    { "q": "the quote from around the time of my exams", "want": "quote", "landmark": "exams", "how": "around" },
+    { "q": "that song while I’m working on the pitch", "want": "song", "landmark": "pitch", "how": "around" },
+    { "q": "article I saved during lockdown", "want": "article", "landmark": "lockdown", "how": "around" }
+  ],
+  "ordinary": ["postgres", "when to use postgres", "what to do after a job interview", "before and after pictures", "rice recipe", "the day the music died", "how to rest during exams", ""],
+  "saves": [
+    { "id": "visa", "title": "Visa form", "at": "2026-03-02" },
+    { "id": "flat1", "title": "Cheap flat in Adenta", "at": "2026-03-08" },
+    { "id": "flat2", "title": "Two-bedroom flat in Madina", "at": "2026-03-10" },
+    { "id": "jollof", "title": "Jollof that doesn’t burn", "at": "2026-03-12" },
+    { "id": "chair", "title": "Yellow chair", "at": "2026-03-30" },
+    { "id": "party", "title": "Party rice for fifty people", "at": "2026-08-20" },
+    { "id": "fried", "title": "Fried rice in one pot", "at": "2025-11-04" }
+  ],
+  "rank": [
+    { "how": "around", "wanted": { "party": 1, "fried": 0.9, "jollof": 0.6 }, "marks": ["flat1", "flat2"], "first": "jollof", "why": "You saved it two days after “Two-bedroom flat in Madina”.", "mark": "flat2", "count": 3 },
+    { "how": "before", "wanted": { "visa": 1, "chair": 1 }, "marks": ["flat1", "flat2"], "first": "visa", "why": "You saved it six days before “Cheap flat in Adenta”.", "mark": "flat1", "count": 2 },
+    { "how": "after", "wanted": { "visa": 1, "chair": 1 }, "marks": ["flat1", "flat2"], "first": "chair", "why": "You saved it two weeks after “Two-bedroom flat in Madina”.", "mark": "flat2", "count": 2 },
+    { "how": "around", "wanted": { "party": 1, "fried": 0.9 }, "marks": ["flat1", "flat2"], "first": "party", "why": "", "mark": "", "count": 2 },
+    { "how": "around", "wanted": { "party": 1, "jollof": 0.6 }, "marks": [], "first": "party", "why": "", "mark": "", "count": 2 }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--head-->
+    <title>How helmme finds it</title>
+    <meta name="description" content="See how helmme uses what else you were saving to find the thing you forgot." />
+    <link rel="canonical" href="https://helmme.corsacloud.com/how" />
+    <meta property="og:title" content="How helmme finds it" />
+    <meta property="og:description" content="It uses what else you were saving at the time." />
+  </head>
+  <body>
+    <!--top-->
+    <main id="main" class="how">
+      <h1>It looks at what else you were doing.</h1>
+      <p class="lede">Change the question and watch each step.</p>
+      <form class="q" id="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.500 20.500-4.500-4.500" /></svg><label class="hush" for="ask">Your question</label><textarea id="ask" rows="1" maxlength="120" enterkeyhint="search" autocomplete="off" spellcheck="false">that rice recipe from when I was looking for a flat</textarea></form>
+      <div class="tries" role="group" aria-label="Try another one"><button type="button" data-ask="visa form before I looked at a flat">visa form before I looked at a flat</button><button type="button" data-ask="what was I saving when I was planning the wedding">what was I saving when I was planning the wedding</button><button type="button" data-ask="rice recipe">rice recipe</button></div>
+      <ol class="steps">
+        <li><h2>It splits your question.</h2><div id="split"></div></li>
+        <li><h2>It finds when that was.</h2><div id="when"></div></li>
+        <li><h2>It looks there first.</h2><div id="order"></div></li>
+      </ol>
+      <section class="plain"><h2>What it won’t do</h2><p>It doesn’t hide a save because the date is wrong, since people often remember wrongly. If you never saved anything about that time, it does an ordinary search. It never makes up a reason.</p></section>
+    </main>
+    <!--foot-->
+    <script type="module" src="/src/how.ts"></script>
+  </body>
+</html>
