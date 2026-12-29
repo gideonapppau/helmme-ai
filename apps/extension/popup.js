@@ -52,20 +52,18 @@ async function init() {
 saveBtn.addEventListener("click", async () => {
   saveBtn.disabled = true;
   say("Saving");
-  try {
-    await sendItem(buildItem(tab, selection, noteEl ? noteEl.value : ""));
-    say("Saved.", "ok");
-  } catch (e) {
-    if (e.message === "signin") {
-      const a = document.createElement("a");
-      a.href = `${HELMME}/sign-in`;
-      a.target = "_blank";
-      a.textContent = "Sign in to helmme";
-      msgEl.className = "msg err";
-      msgEl.replaceChildren(a, " first, then save again.");
-    } else say("That didn\u2019t save. Is helmme running?", "err");
-    saveBtn.disabled = false;
-  }
+  const how = await save(buildItem(tab, selection, noteEl ? noteEl.value : "")).catch(() => "refused");
+  if (how === "saved") { say("Saved.", "ok"); return void sendWaiting(); }
+  if (how === "waiting") return say("Saved on this device. It goes to helmme when there\u2019s a connection.", "ok");
+  if (how === "signin") {
+    const a = document.createElement("a");
+    a.href = `${HELMME}/sign-in`;
+    a.target = "_blank";
+    a.textContent = "Sign in to helmme";
+    msgEl.className = "msg err";
+    msgEl.replaceChildren(a, " first, then save again.");
+  } else say("That didn\u2019t save. Is helmme running?", "err");
+  saveBtn.disabled = false;
 });
 
 init();

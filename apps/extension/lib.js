@@ -19,19 +19,6 @@ function isSavableUrl(url) {
   return /^https?:\/\//i.test(url || "");
 }
 
-// Saves go through the app, not straight to the API, so they land in the account
-// that is signed in there. Without an account they land with the saves on this computer.
-async function sendItem(item) {
-  const r = await fetch(`${HELMME}/api/v1/items`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(item),
-  });
-  if (r.status === 401) throw new Error("signin");
-  if (!r.ok) throw new Error(`refused ${r.status}`);
-}
-
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { buildItem, isSavableUrl };
 }

@@ -33,6 +33,7 @@ export function Settings({ email, accounts }: { email?: string; accounts: boolea
         <li><div><h3>Connections</h3><p>X, browser bookmarks and more.</p></div><Link className="btn quiet" href="/connections">Open</Link></li>
         <li><div><h3>Clean up</h3><p>Things you’ve saved more than once.</p></div><Link className="btn quiet" href="/tidy">Open</Link></li>
         <li><div><h3>This week</h3><p>What you’ve been saving lately.</p></div><Link className="btn quiet" href="/week">Open</Link></li>
+        <li><div><h3>What helmme does</h3><p>All of it, and what’s still to come.</p></div><Link className="btn quiet" href="/about">Open</Link></li>
       </ul>
       <ul className="rows">
         <li><div><h3 id="look">Colours</h3></div><div className="pick" role="group" aria-labelledby="look">{LOOKS.map(([v, name]) => <button key={v} type="button" aria-pressed={look === v} onClick={() => paint(v)}>{name}</button>)}</div></li>

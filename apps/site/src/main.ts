@@ -73,3 +73,33 @@ $("#save").addEventListener("submit", (e) => {
   note.replaceChildren("Saved. ", again);
   box.value = "";
 });
+
+/* Saving without internet: it waits on the device, then goes in. */
+const net = $<HTMLInputElement>("#net"), THINGS: Kept[] = [{ id: "jacket", kind: "Photo", title: "The jacket in the window", text: "", day: "2026-08-19" }, kept("guests")!, kept("cake")!];
+const held: Kept[] = [THINGS[0]!];
+function shelf() {
+  $("#held").replaceChildren(...held.map((s) => { const li = document.createElement("li"); li.className = net.checked ? "in" : ""; li.append(card(s, net.checked ? "Saved" : "Waiting on this device")); return li; }));
+  $("#held-say").textContent = net.checked ? "Everything is saved." : `${held.length} waiting on this device.`;
+  $<HTMLButtonElement>("#hold").disabled = held.length === THINGS.length;
+}
+net.addEventListener("change", shelf);
+$("#hold").addEventListener("click", () => { const next = THINGS[held.length]; if (next) held.push(next); shelf(); });
+shelf();
+
+/* A written answer: each number shows the save it came from. */
+const marks = [...document.querySelectorAll<HTMLElement>("[data-from]")];
+function from(id: string) {
+  marks.forEach((m) => m.setAttribute("aria-pressed", String(m.dataset.from === id)));
+  $("#from").replaceChildren(card(kept(id)!));
+}
+marks.forEach((m) => m.addEventListener("click", () => from(m.dataset.from!)));
+from("flat2");
+
+/* An old save that fits, and guesses anybody can take off. */
+$(".back").append(card(kept("jollof")!, "You just saved “Party rice for fifty people”. You kept this one in March."));
+$("#guesses").append(card(kept("jollof")!), ...["Rice", "Cooking", "Firefighting"].map((g) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "guess-chip"; b.textContent = g; b.setAttribute("aria-label", `Take off ${g}`);
+  b.addEventListener("click", () => { const next = (b.nextElementSibling ?? b.previousElementSibling) as HTMLElement; b.remove(); if (next.matches("button")) next.focus(); });
+  return b;
+}));

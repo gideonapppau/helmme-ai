@@ -17,7 +17,7 @@ export default async function Page() {
         <li><div><h3>Save one thing</h3><p>A link, a note, a photo or a PDF.</p></div><Link className="btn" href="/save">Save something</Link></li>
         <li><div><h3>Bring what you have</h3><p>Your browser bookmarks, or your bookmarks on X.</p></div><Link className="btn quiet" href="/connections">Bring it in</Link></li>
       </ul>
-      <div><Link className="text" href="/">Go to the search</Link></div>
+      <div className="row" style={{ gap: 26 }}><Link className="text" href="/">Go to the search</Link><Link className="text" href="/about">See what else it does</Link></div>
     </div>
   );
 }

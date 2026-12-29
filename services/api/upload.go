@@ -310,18 +310,29 @@ func registerUploadRoutes(mux *http.ServeMux, pool *pgxpool.Pool, uploadDir stri
 			}
 		}
 
-		in := ItemIn{SourceType: sourceType, RawRef: "upload/" + stored, Original: orig, Title: name}
+		in := ItemIn{SourceType: sourceType, RawRef: "upload/" + stored, Original: orig, Title: name,
+			ClientID: r.FormValue("client_id"), CapturedAt: r.FormValue("captured_at")}
 		if vmsg := validateItem(&in); vmsg != "" {
 			http.Error(w, vmsg, 400)
 			return
+		}
+		// A file kept without internet and sent twice is one save, the same as POST /v1/items.
+		if in.ClientID != "" {
+			var first string
+			if err := pool.QueryRow(ctx, `SELECT id FROM items WHERE user_id=$1 AND client_id=$2`,
+				tenantID(r), in.ClientID).Scan(&first); err == nil {
+				w.Header().Set("Content-Type", "application/json")
+				json.NewEncoder(w).Encode(map[string]any{"id": first, "duplicate": true})
+				return
+			}
 		}
 		origJSON, _ := json.Marshal(orig)
 
 		var id string
 		err = pool.QueryRow(ctx, `
-		  INSERT INTO items (user_id, source_type, raw_ref, content_hash, original, title)
-		  VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`,
-			tenantID(r), sourceType, in.RawRef, hash, origJSON, name).Scan(&id)
+		  INSERT INTO items (user_id, source_type, raw_ref, content_hash, original, title, client_id, captured_at)
+		  VALUES ($1,$2,$3,$4,$5,$6,$7,COALESCE(NULLIF($8,'')::timestamptz, now())) RETURNING id`,
+			tenantID(r), sourceType, in.RawRef, hash, origJSON, name, in.ClientID, in.CapturedAt).Scan(&id)
 		if err != nil {
 			log.Printf("upload capture failed err=%T", err)
 			http.Error(w, "internal error", 500)

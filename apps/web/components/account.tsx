@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { day } from "@/lib/words";
+import { forget, setOwner, useWaiting } from "@/lib/waiting";
 import { Bring } from "./bring";
 import { Sorry } from "./save";
 import { Password, whyNot } from "./sign";
@@ -17,6 +18,7 @@ function device(ua = "") {
 }
 export function Account({ name, email, google }: { name: string; email: string; google: boolean }) {
   const router = useRouter(), here = authClient.useSession().data?.session.token;
+  const held = useWaiting().length;
   const [ways, setWays] = useState<Way[] | null>(null), [sessions, setSessions] = useState<Session[] | null>(null);
   const [note, setNote] = useState<{ bad?: boolean; say: string } | null>(null), [open, setOpen] = useState<"" | "name" | "password" | "delete">(""), [busy, setBusy] = useState(false);
   const load = useCallback(async () => {
@@ -43,8 +45,9 @@ export function Account({ name, email, google }: { name: string; email: string; 
 
   return (
     <div className="stack slim">
-      <div className="head"><h1>Your account</h1><button type="button" className="btn quiet" onClick={async () => { await authClient.signOut().catch(() => {}); router.replace("/sign-in"); router.refresh(); }}>Sign out</button></div>
+      <div className="head"><h1>Your account</h1><button type="button" className="btn quiet" onClick={async () => { const { error } = await authClient.signOut().catch(() => ({ error: {} })); if (error) { setNote({ bad: true, say: "You’re still signed in. Try again when you’re online." }); return; } setOwner(""); router.replace("/sign-in"); router.refresh(); }}>Sign out</button></div>
       <div role="status">{note && (note.bad ? <Sorry>{note.say}</Sorry> : <p className="say good">{note.say}</p>)}</div>
+      {held > 0 && <p className="say">{held === 1 ? "1 save is" : `${held} saves are`} only on this device. If you sign out now, {held === 1 ? "it stays" : "they stay"} here and {held === 1 ? "goes" : "go"} in when you next sign in on this device.</p>}
       <Bring />
       <ul className="rows">
         <li>{open === "name"
@@ -64,7 +67,7 @@ export function Account({ name, email, google }: { name: string; email: string; 
       </section>
       <section className="stack">
         <h2>Delete your account</h2><p className="soft">This deletes everything you’ve saved, straight away. It can’t be undone. You can <a href="/api/v1/export?format=markdown" download="helmme.md">download your saves</a> first.</p>
-        {open === "delete" ? <form className="stack panel" onSubmit={form((f) => act(() => authClient.deleteUser(password ? { password: String(f.get("password")) } : {}), "").then((ok) => { if (ok) { router.replace("/sign-in"); router.refresh(); } }))}>{password ? <Password label="Your password" /> : <p>If you signed in more than a day ago, sign out and in again first.</p>}<div className="row"><button className="btn bad" disabled={busy}>Delete everything</button>{close}</div></form>
+        {open === "delete" ? <form className="stack panel" onSubmit={form((f) => act(() => authClient.deleteUser(password ? { password: String(f.get("password")) } : {}), "").then((ok) => { if (ok) { forget().then(() => setOwner("")); router.replace("/sign-in"); router.refresh(); } }))}>{password ? <Password label="Your password" /> : <p>If you signed in more than a day ago, sign out and in again first.</p>}<div className="row"><button className="btn bad" disabled={busy}>Delete everything</button>{close}</div></form>
           : <div><button type="button" className="text bad" onClick={() => setOpen("delete")}>Delete my account</button></div>}
       </section>
     </div>

@@ -18,6 +18,9 @@ import (
 	"time"
 )
 
+// ending is the part of a file name that nobody says out loud: the .png in "Two-bedroom flat.png".
+var ending = regexp.MustCompile(`(?i)\.(png|jpe?g|webp|gif|heic|pdf|txt|md)$`)
+
 // Ask is a question split in two: the thing, and what else was going on.
 type Ask struct {
 	Want     string `json:"want"`     // "rice recipe". Empty means "anything".
@@ -204,7 +207,7 @@ func why(w Save, marks []Save) (string, string) {
 	if mark == nil {
 		return "", ""
 	}
-	title := strings.TrimSpace(mark.Title)
+	title := strings.TrimSpace(ending.ReplaceAllString(strings.TrimSpace(mark.Title), ""))
 	if title == "" {
 		title = "another save"
 	} else {

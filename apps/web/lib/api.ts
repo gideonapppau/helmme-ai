@@ -43,7 +43,10 @@ export function useLoad<T>(path: string | null) {
   useEffect(() => {
     let on = true;
     load(() => on);
-    return () => { on = false; };
+    // Saves that were waiting on this device just went in, so look again.
+    const more = () => { load(() => on); };
+    addEventListener("helmme-sent", more);
+    return () => { on = false; removeEventListener("helmme-sent", more); };
   }, [load]);
   const now = got?.path === path ? got : null;
   return { data: now?.data, failed: now?.failed, loading: !!path && !now, again: () => load() };

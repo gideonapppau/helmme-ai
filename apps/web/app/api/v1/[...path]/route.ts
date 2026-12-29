@@ -31,6 +31,10 @@ async function pass(req: Request, { params }: { params: Promise<{ path: string[]
   }
   if (!who && accountsRequired) return new Response("sign in first", { status: 401 });
 
+  // A save made earlier without internet says whose it is. If somebody else is signed in now, it waits.
+  const owner = who?.id ?? "local", meant = req.headers.get("x-helmme-owner");
+  if (meant && meant !== owner) return new Response("this belongs to another account", { status: 409 });
+
   const headers = new Headers();
   const type = req.headers.get("content-type");
   if (type) headers.set("content-type", type);
@@ -50,7 +54,7 @@ async function pass(req: Request, { params }: { params: Promise<{ path: string[]
   if (where === "/v1/sources/x/oauth/callback")
     return new Response(null, { status: 303, headers: { Location: `/connections?x=${r.ok ? "connected" : "failed"}` } });
 
-  const out = new Headers({ "x-content-type-options": "nosniff", "cache-control": "private, no-store" });
+  const out = new Headers({ "x-content-type-options": "nosniff", "cache-control": "private, no-store", "x-helmme-owner": owner });
   for (const k of KEEP) if (r.headers.has(k)) out.set(k, r.headers.get(k)!);
   return new Response(r.status === 204 ? null : r.body, { status: r.status, headers: out });
 }
