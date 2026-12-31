@@ -54,7 +54,9 @@ document.querySelectorAll<HTMLElement>("[data-how]").forEach((b) => b.addEventLi
 line("around");
 
 /* The phone */
-$("#rows").replaceChildren(...["jollof", "flat2", "visa"].map((id, i) => { const li = document.createElement("li"), s = kept(id)!; li.className = i ? "" : "on"; const c = card(s); c.querySelector("p")!.textContent = date(s.day); li.append(c); return li; }));
+const FLAT = "something for the new flat";
+$("#phone-q").textContent = FLAT;
+$("#rows").replaceChildren(...find(FLAT).slice(0, 3).map((x) => x.id).map((id, i) => { const li = document.createElement("li"), s = kept(id)!; li.className = i ? "" : "on"; const c = card(s); c.querySelector("p")!.textContent = date(s.day); li.append(c); return li; }));
 
 /* Save something: he buries it, and the search at the top can find it. */
 $("#save").addEventListener("submit", (e) => {

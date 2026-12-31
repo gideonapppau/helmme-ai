@@ -3,7 +3,7 @@
   <head>
     <!--head-->
     <title>helmme, find what you saved</title>
-    <meta name="description" content="Save anything. Later, tell helmme what else was going on, and it finds what you meant." />
+    <meta name="description" content="One place for the links, photos, notes and PDFs you want to keep. Forget the name? Say what you remember, and helmme finds it." />
     <link rel="canonical" href="https://helmme.corsacloud.com/" />
     <meta property="og:title" content="helmme, find what you saved" />
     <meta property="og:description" content="“That rice recipe from when I was looking for a flat.” helmme knows which one." />
@@ -17,55 +17,58 @@
         <button type="button" class="pic chair" data-ask="yellow chair" data-save="chair" aria-label="Find the yellow chair"><img src="/3d/chair.webp" width="760" height="760" alt="" fetchpriority="low" /></button>
         <button type="button" class="pic bowl" data-ask="jollof" data-save="jollof" aria-label="Find the jollof"><img src="/3d/bowl.webp" width="640" height="640" alt="" fetchpriority="low" /></button>
         <div class="mid">
-          <h1>You saved it.<br />Now find it.</h1>
-          <form class="q" id="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.500 20.500-4.500-4.500" /></svg><label class="hush" for="ask">What are you looking for?</label><textarea id="ask" rows="1" maxlength="120" enterkeyhint="search" autocomplete="off" spellcheck="false">that rice recipe from when I was looking for a flat</textarea></form>
+          <h1>Save it now.<br />Find it later.</h1>
+          <p class="lede">helmme keeps your links, photos, notes and PDFs in one place. When you need one, say anything you remember about it.</p>
+          <label class="try" for="ask">Try it. Here is somebody looking for a recipe:</label>
+          <form class="q" id="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.500 20.500-4.500-4.500" /></svg><textarea id="ask" rows="1" maxlength="120" enterkeyhint="search" autocomplete="off" spellcheck="false">that rice recipe from when I was looking for a flat</textarea></form>
           <div id="answer" aria-live="polite"></div>
           <div class="tries" role="group" aria-label="Try another one"><button type="button" data-ask="rice recipe">rice recipe</button><button type="button" data-ask="the song from around the time of my exam">the song from around my exam</button><button type="button" data-ask="the shoes I saved after my job interview">shoes after my job interview</button></div>
-          <p class="small">It’s a real search on 14 example saves.</p>
+          <p class="small">This search is real, with 14 examples in it. The app isn’t open yet. <a href="TELL">Tell me when it opens</a></p>
         </div>
       </section>
 
+
+
+
+
+      <section class="kinds"><h2>Save anything.<br />Organize nothing.<br />Find everything.</h2><p class="big">Links, notes, PDFs, photos, your browser bookmarks and the posts you bookmark on X.</p></section>
+      <section class="panel bury">
+        <div><span class="num">1</span><h2>Save it and forget it.</h2><p class="lede">A squirrel buries his food, then forgets where. You can do the same with anything you save, because helmme remembers where it is.</p>
+          <form id="save"><label for="thing">Try saving something</label><div class="row"><input id="thing" maxlength="60" autocomplete="off" placeholder="A nice jacket" /><button class="btn">Save</button></div><p class="note" id="saved" role="status"></p></form></div>
+        <img class="he" src="/3d/hole.webp?v=2" width="3000" height="1029" alt="" loading="lazy" /><div class="hole" aria-hidden="true"><div id="nuts"></div></div>
+      </section>
+      <section class="pair">
+        <div class="panel forget"><span class="num">2</span><h2>Ask in your own words.</h2><p class="lede">You don’t need the exact name. There are no folders and no tags.</p><img src="/3d/chair.webp" width="760" height="760" alt="" loading="lazy" /></div>
+        <div class="panel app"><div class="phone" role="img" aria-label="helmme on a phone. Somebody asks for something for the new flat, and it finds two flats and a yellow chair."><div class="screen" aria-hidden="true"><i></i><b class="clock">9:41</b><div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20.500 20.500-4.500-4.500" /></svg><span id="phone-q"></span></div><p>Found in your saves</p><ul id="rows"></ul></div></div></div>
+      </section>
       <section class="time">
-        <h2>You forget the name.<br />You remember the time.</h2>
-        <p class="lede">You saved flats that week, so helmme knows when you were looking for one. It looks for the recipe there first.</p>
+        <span class="num">3</span><h2>Or say what else<br />was going on.</h2>
+        <p class="lede">Maybe you only remember that you were looking for a flat at the time. helmme sees that you saved flats in March, so it looks around those days first.</p>
         <div class="tries" role="group" aria-label="When was it?"><button type="button" data-how="around" aria-pressed="true">when I was looking for a flat</button><button type="button" data-how="before" aria-pressed="false">before</button><button type="button" data-how="after" aria-pressed="false">after</button></div>
         <ol id="line"></ol>
       </section>
-
-      <section class="pair">
-        <div class="panel forget"><h2>Forget what it was called.</h2><p class="lede">Ask in your own words. No folders and no tags.</p><img src="/3d/chair.webp" width="760" height="760" alt="" loading="lazy" /></div>
-        <div class="panel app"><div class="phone" role="img" aria-label="helmme on a phone. It found Jollof that doesn’t burn, saved in the weeks of looking for a flat."><div class="screen" aria-hidden="true"><i></i><b class="clock">9:41</b><div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20.500 20.500-4.500-4.500" /></svg><span>that rice recipe from when I was looking for a flat</span></div><p>You were looking at flats in March.</p><ul id="rows"></ul></div></div></div>
-      </section>
-
-      <section class="panel bury">
-        <div><h2>Save it and forget it.</h2><p class="lede">He buries everything, then forgets where. You can do the same, because helmme does the remembering.</p>
-          <form id="save"><label for="thing">Save something</label><div class="row"><input id="thing" maxlength="60" autocomplete="off" placeholder="The jacket in the shop window" /><button class="btn">Save</button></div><p class="note" id="saved" role="status"></p></form></div>
-        <img class="he" src="/3d/hole.webp?v=2" width="3000" height="1029" alt="" loading="lazy" /><div class="hole" aria-hidden="true"><div id="nuts"></div></div>
-      </section>
-
-      <section class="kinds"><h2>Save anything.<br />Organize nothing.<br />Find everything.</h2><p class="big">Links, notes, PDFs, photos, your browser bookmarks and the posts you bookmark on X.</p></section>
-
+      <h2 class="also">It does a few more things.</h2>
       <section class="rest">
         <div class="panel off"><h2>No internet? Save it anyway.</h2><p class="lede">It stays safe on your phone or computer, and goes in when you’re back.</p>
           <div class="demo"><label class="net"><span>Internet</span><input type="checkbox" role="switch" id="net" /></label><ul id="held"></ul><button type="button" class="btn" id="hold">Save something</button><p class="hush" id="held-say" role="status"></p></div></div>
         <div class="panel says"><h2>Ask a bigger question.</h2><p class="lede">helmme can write you an answer from your own saves. Each number shows where a line came from.</p>
           <div class="demo"><p class="asked">What did I save for the new place?</p><p class="wrote">A two-bedroom flat in Madina, close to the <span class="nb">market.<button type="button" data-from="flat2" aria-label="Show save 1">1</button></span> You wanted to ask about the light <span class="nb">bill.<button type="button" data-from="flat2" aria-label="Show save 1">1</button></span> You also kept a yellow chair for the sitting <span class="nb">room.<button type="button" data-from="chair" aria-label="Show save 2">2</button></span></p><div id="from" aria-live="polite"></div><p class="small">An example, from the saves on this page.</p></div></div>
         <div class="panel back"><h2>Old things come back.</h2><p class="lede">When something you kept fits what you’re saving now, helmme shows it to you and says why.</p></div>
-        <div class="panel guess"><h2>Wrong guess? Take it off.</h2><p class="lede">helmme guesses what each save is about. You have the last word.</p><div class="demo" id="guesses"></div></div>
+        <div class="panel guess"><h2>Wrong label? Take it off.</h2><p class="lede">helmme labels each save by itself. Tap a wrong one and it’s gone. Jollof isn’t firefighting.</p><div class="demo" id="guesses"></div></div>
       </section>
 
-      <section class="yours"><h2>They’re your saves.</h2><ul><li><b>Saved it twice?</b><span>helmme notices. You decide if they’re the same, and you can undo it.</span></li><li><b>Want them back?</b><span>Download everything whenever you like.</span></li><li><b>Finished with it?</b><span>Delete one save, or your whole account.</span></li></ul>
-        <div class="later"><h3>Not built yet</h3><p>Choosing which saves AI may read. Hiding an old save for good. A phone app. Saving from Apple Notes and TikTok.</p></div></section>
+      <section class="yours"><h2>They’re your saves.</h2><ul><li><b>Saved it twice?</b><span>helmme notices. You decide if they’re the same, and you can undo it.</span></li><li><b>Want them back?</b><span>Download everything whenever you like.</span></li><li><b>Finished with it?</b><span>Delete one save, or your whole account.</span></li></ul></section>
 
       <section class="faq"><h2>Questions</h2><div>
+        <details name="q"><summary>Can I use it now?</summary><p>Not yet. We’re still building the app. <a href="TELL">Ask us to tell you</a> and you’ll get one WhatsApp message when it opens.</p></details>
+        <details name="q"><summary>What isn’t built yet?</summary><p>Choosing which saves AI may read. Hiding an old save for good. A phone app. Saving from Apple Notes and TikTok.</p></details>
         <details name="q"><summary>What if I remember wrongly?</summary><p>helmme never hides a save because of the date. Things from the right time come first, and the rest are still below.</p></details>
         <details name="q"><summary>What if I never saved anything about flats?</summary><p>Then helmme can’t tell when that was, so it does an ordinary search for the recipe. It won’t invent a reason.</p></details>
         <details name="q"><summary>Does it need AI to do this?</summary><p>No. Finding the time only uses your own saves and their dates. Written answers do use AI, and only when you ask for one. <a href="/how">See each step</a></p></details>
         <details name="q"><summary>Do I have to sort anything?</summary><p>No. There’s nothing to name, tag or put in a folder.</p></details>
-        <details name="q"><summary>Can I use it now?</summary><p>Not yet. We’re still building the app. <a href="TELL">Ask us to tell you</a> and you’ll get one WhatsApp message when it opens.</p></details>
       </div></section>
 
-      <section class="panel end" id="tell"><div><h2>He found it.</h2><p class="lede">It took him all winter. You only have to ask.</p>
+      <section class="panel end" id="tell"><div><h2>Know when it opens.</h2><p class="lede">He looked for that acorn all winter. With helmme, you only have to ask.</p>
           <form class="tell" id="want" novalidate>
             <div><label for="name">Your name</label><input id="name" name="name" maxlength="60" autocomplete="given-name" placeholder="A nickname is fine" enterkeyhint="next" aria-describedby="want-note" /></div>
             <div><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="024 123 4567" enterkeyhint="send" aria-describedby="want-note" /></div>

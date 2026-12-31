@@ -53,3 +53,15 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   .rest, .yours ul { grid-template-columns: minmax(0, 1fr); } .rest { gap: 12px; } .pair, .bury, .faq, .end { grid-template-columns: minmax(0, 1fr); } .pair { gap: 12px; } .bury { margin-top: 12px; } .forget { min-height: 560px; } .forget img { width: 82%; right: -8%; bottom: -5%; } .app { height: 640px; } .phone { top: 34px; } .bury > div:first-child { padding-right: clamp(28px, 4.4vw, 64px); padding-bottom: 0; margin-bottom: 0; } .time h2 { font-size: 2.05rem; } .hole { min-height: 0; aspect-ratio: .84; } .he { right: -9vw; width: 330vw; } #nuts img { width: 42px; } .end { padding-top: 40px; } .end > div { padding-right: 24px; } .end img { justify-self: center; } .months span:nth-of-type(even) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+/* The order of the first page: what it is, then how it works in three steps, then the rest */
+.mid .lede { max-width: 30em; margin: 0 0 6px; } .try { margin-bottom: -8px; font-weight: 700; } .small a { color: var(--ink); font-weight: 650; }
+.num { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1.45rem; font-weight: 800; } .time .num { margin-inline: auto; }
+.kinds { padding-bottom: clamp(56px, 6vw, 96px); } .bury { margin-top: 0; } .pair { margin-top: 20px; } .also { padding: 0 var(--side) clamp(36px, 4vw, 60px); text-align: center; } .mid h1 { font-size: clamp(2.9rem, 5.6vw, 5.4rem); margin-bottom: 0; }
+@media (max-width: 860px) { .pair { margin-top: 12px; } .num { width: 44px; height: 44px; margin-bottom: 16px; } .time .num { margin-inline: auto; } .also { padding-inline: 20px; } }
+
+/* Fields and buttons, the same as in the app (apps/web/app/helmme.css): fields 56 high with a thin line and corners of 20, buttons 50 high and round */
+.row input, .tell input { min-height: 56px; padding: 0 20px; border: 2px solid #e9e2d9; border-radius: 20px; font-size: 1.06rem; } .row input:focus, .tell input:focus { border-color: var(--ember); outline: 0; } .tell [aria-invalid] { border-color: #b3261e; } .row .btn { min-height: 56px; } .btn.big { min-height: 56px; padding: 0 30px; font-size: 1.06rem; }
+.tell label, #save label { margin-bottom: 8px; font-weight: 700; } .net input { width: 60px; height: 36px; background: #8b8178; } .net input::after { width: 28px; height: 28px; } .net input:checked::after { translate: 24px; } .guess-chip, .tries button { min-height: 46px; border-radius: 24px; font-weight: 600; font-size: 1rem; }
+.end { padding-top: clamp(36px, 4.4vw, 64px); } .end img { align-self: end; }
+@media (max-width: 860px) { .top .btn { min-height: 48px; } .tell { max-width: none; } .tell .btn { width: 100%; } }
